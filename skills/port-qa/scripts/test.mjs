@@ -15,8 +15,13 @@ assert.ok(thinQA({gate:95,objects:[]}).passed<thinQA({gate:95,objects:[]}).total
 const real=composeScene(pack);
 const neverRelease=thinQA({...real,poseAt:t=>({...real.poseAt(t),locked:t>=3})});
 assert.ok(neverRelease.passed<neverRelease.total,"never-release spreader must fail");
-const reversing=thinQA({...real,poseAt:t=>({...real.poseAt(t),truckX:t>21?30-(t-21)*10:real.poseAt(t).truckX,spreaderClear:t>=19.5})});
+const reversing=thinQA({...real,poseAt:t=>({...real.poseAt(t),truckX:t>21?30-(t-21)*4:real.poseAt(t).truckX,spreaderClear:t>=19.5})});
 assert.ok(reversing.passed<reversing.total,"reversing truck must fail");
 assert.throws(()=>composeScene({...pack,hypotheses:pack.hypotheses.filter(h=>h.id!=="quay-west")}),/quay-west/);
 assert.throws(()=>composeScene({...pack,hypotheses:pack.hypotheses.map(h=>h.id==="terminal-cms-gate"?{...h,confidence:"observed"}:h)}),/terminal-cms-gate/);
+assert.throws(()=>composeScene({...pack,hypotheses:[...pack.hypotheses,{id:"quay-west",confidence:"hypothesis-low",labelled:true}]}),/duplicate|quay-west/);
+const locked0=thinQA({...real,poseAt:t=>({...real.poseAt(t),locked:t<3?true:real.poseAt(t).locked})});
+assert.ok(locked0.passed<locked0.total,"locked from frame zero must fail");
+const nanTruck=thinQA({...real,poseAt:t=>({...real.poseAt(t),truckX:t>21&&t<22?NaN:real.poseAt(t).truckX})});
+assert.ok(nanTruck.passed<nanTruck.total,"NaN truckX must fail");
 console.log(JSON.stringify({package:"port-qa",result:"PASS",qa:`${qa.passed}/${qa.total}`,frame_times:qa.frame_times}));

@@ -13,3 +13,4 @@ jobs:
             echo "== $d"
             (cd $d && node scripts/test.mjs && python3 scripts/validate_package.py .)
           done
+          node tools/cross-check.mjs

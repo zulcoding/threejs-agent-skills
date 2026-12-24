@@ -39,6 +39,12 @@ for t in sorted((root/"templates").glob("*.json")):
         for i in doc["invariants"]: inv.append((t.name,doc,i))
     if "freeze_version" in doc: spec=doc
 ok(spec.get("freeze_version")=="1.2.0","template freeze_version")
+if list((root/"references").glob("domain-*.md")):
+    ds=root/"templates/domain-spec.json"
+    ok(ds.exists(),"domain-spec.json required when domain references ship")
+    if ds.exists():
+        names={i.get("name") for i in json.loads(ds.read_text()).get("invariants",[]) if isinstance(i,dict)}
+        ok({"gate","patimban 76","kalibaru dot","quay observed"}<=names,f"domain-spec named predicates missing: {sorted({'gate','patimban 76','kalibaru dot','quay observed'}-names)}")
 ok(len(inv)>=4,"minimum 4 invariants required (empty fails)")
 OPS={"eq":lambda a,b:a==b,"neq":lambda a,b:a!=b,"lt":lambda a,b:a<b,"lte":lambda a,b:a<=b,
      "gt":lambda a,b:a>b,"gte":lambda a,b:a>=b,"approx":lambda a,b:abs(a-b)<1e-9,

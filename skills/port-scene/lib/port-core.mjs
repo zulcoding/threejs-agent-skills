@@ -60,9 +60,14 @@ export function validateDomainPack(pack) {
   for (const h of hyps)
     if (!["hypothesis-low","observed"].includes(h.confidence)||h.labelled!==true)
       errs.push(`hypothesis unlabelled: ${h.id}`);
-  const quay=hyps.find(h=>h.id==="quay-west"), cms=hyps.find(h=>h.id==="terminal-cms-gate");
-  if (!quay||quay.confidence!=="observed") errs.push("quay-west must be present+observed");
-  if (!cms||cms.confidence!=="hypothesis-low") errs.push("terminal-cms-gate must be present+hypothesis-low");
+  const ids=hyps.map(h=>h.id);
+  if (new Set(ids).size!==ids.length) errs.push("duplicate hypothesis id");
+  for (const h of hyps) {
+    if (h.id==="quay-west"&&h.confidence!=="observed") errs.push("quay-west must be observed (every row)");
+    if (h.id==="terminal-cms-gate"&&h.confidence!=="hypothesis-low") errs.push("terminal-cms-gate must be hypothesis-low (every row)");
+  }
+  if (!ids.includes("quay-west")) errs.push("quay-west must be present+observed");
+  if (!ids.includes("terminal-cms-gate")) errs.push("terminal-cms-gate must be present+hypothesis-low");
   return errs;
 }
 export function composeScene(domainPack, kinds=["gate","rtg","truck","container40"]) {
@@ -89,6 +94,9 @@ export function thinQA(scene, samples=241) {
     if (p.truckX>0&&!p.spreaderClear) spreaderOk=false;
     if (t>=CYCLE.lock&&t<CYCLE.release&&!p.locked) lockedOk=false;
     if (t>=CYCLE.release&&p.locked) lockedOk=false;
+    if (t<CYCLE.lock&&p.locked) lockedOk=false;
+    if (p.locked&&p.spreaderClear) spreaderOk=false;
+    if (!Number.isFinite(p.containerBottomY)||!Number.isFinite(p.truckX)) { truckHeld=false; traverseSafe=false; }
     if (p.truckX<0||p.truckX<lastTruckX-1e-9) truckHeld=false;
     lastTruckX=Math.max(lastTruckX,p.truckX);
     if (JSON.stringify(scene.poseAt(t))!==JSON.stringify(p)) deterministic=false; }

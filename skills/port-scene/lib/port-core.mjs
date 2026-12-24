@@ -14,7 +14,7 @@ export const BUILDERS = Object.freeze({
   trailer: () => B("trailer",12.99,2.94,1.54,"ground-centre",{kingpin:[5.9,1.39,0],slotCentre:[0,DECK_Y,0]}),
   truck: () => B("truck",16.40,3.08,4.13,"ground-centre",{slotCentre:[-1.75,DECK_Y,0],deckY:DECK_Y}),
   car: () => B("car",4.58,2.04,1.55,"ground-centre",{}),
-  gate: (lanes=2) => B("gate",23.02,lanes*6.5+2.7,9.95,"lane-centre-weighbridge",
+  gate: (lanes=1) => B("gate",23.02,lanes*6.5+2.7,9.95,"lane-centre-weighbridge",
                         {deck:18.0,ocrPortalZ:13.5,barrierZ:-7.8},{canopy:false,lanes}),
   spreader: (len=12.2) => B("spreader",len+0.74,3.02,1.43,"centre",
                              {twistlockPlaneY:-0.57,contactPlaneY:-0.35,hangOffsetY:-2.92}),
@@ -23,7 +23,7 @@ export const BUILDERS = Object.freeze({
 export function build(kind, opts={}) {
   const f = BUILDERS[kind];
   if (!f) throw new TypeError(`unknown builder: ${kind}`);
-  return kind==="gate" ? f(opts.lanes ?? 2) : kind==="rtg" ? f(opts.span ?? 30, opts.carrying ?? false)
+  return kind==="gate" ? f(opts.lanes ?? 1) : kind==="rtg" ? f(opts.span ?? 30, opts.carrying ?? false)
        : kind==="spreader" ? f(opts.length ?? 12.2) : f();
 }
 export function containerInstances(count, cols=4) {

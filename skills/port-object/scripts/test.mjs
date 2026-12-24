@@ -17,4 +17,10 @@ for (const fn of ["createCab","createTrailer","createTruck","createContainer20",
 const checks=JSON.parse(fs.readFileSync(new URL("../fixture/checks.json",import.meta.url)));
 assert.equal(checks.allPass,true); assert.equal(checks.asserts.length,32);
 assert.ok(checks.asserts.every(a=>a.pass));
+// envelope parity: port-core pure-data dims == fixture declared dims (Gemini P2)
+const parity={trailer:[12.99,2.94,1.54],car:[4.58,2.04,1.55],gate:[23.02,null,9.95]};
+for(const [k,[l,w,h]] of Object.entries(parity)){const d=build(k).dimensions;
+  assert.equal(d.length,l,`${k} length parity`); if(w)assert.equal(d.width,w,`${k} width parity`);
+  assert.equal(d.height,h,`${k} height parity`);}
+assert.ok(src.includes("width: 2.94")&&src.includes("width: 2.04")&&src.includes("length: 23.02"),"fixture dims drift");
 console.log(JSON.stringify({package:"port-object",result:"PASS",builders:9,instances:48,drawCalls:7,fixture_checks:"32/32"}));

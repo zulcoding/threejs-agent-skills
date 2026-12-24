@@ -3,7 +3,7 @@ name: port-object
 version: "1.2.0"
 description: Generic procedural port builders with typed anchors + gallery; no domain dependency. Freeze4 root package.
 depends_on: []
-freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 1 of 4, supersedes freeze5
+freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 1 of 4, supersedes earlier five-package draft
 ---
 
 # Port Object (core builder)

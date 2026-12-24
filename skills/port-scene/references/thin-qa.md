@@ -1,8 +1,8 @@
-# Thin QA (folded from freeze5 QC)
+# Thin QA (thin QA)
 
 Scene carries thin QA only — enough to prove the scene, not a separate
-QC bureaucracy. Full freeze5 QC rubric/sampling remains reference
-material in the superseded freeze5 bundle.
+QC bureaucracy. Full QC rubric/sampling remains reference
+material in the superseded draft bundle.
 
 Must run before evidence:
 - Package validation from clean ZIP extraction; manifest hashes on final

@@ -3,7 +3,7 @@ name: port-motion
 version: "1.2.0"
 description: Deterministic motion/effect on object anchors + shared contracts (not scene parent): pose(t), cycles, counting, animated look.
 depends_on: [port-object]
-freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 3 of 4, supersedes freeze5
+freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 3 of 4, supersedes earlier five-package draft
 ---
 
 # Port Motion / Effect

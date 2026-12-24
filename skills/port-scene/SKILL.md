@@ -3,7 +3,7 @@ name: port-scene
 version: "1.2.0"
 description: Scene layout/environment/UI consuming domain data packs + object + motion; thin QA from first object, integration harness, Dot gate 95.
 depends_on: [port-object, port-motion, port-domain]
-freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 4 of 4, supersedes freeze5
+freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 4 of 4, supersedes earlier five-package draft
 ---
 
 # Port Scene (thin QA)

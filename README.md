@@ -26,9 +26,10 @@ for d in skills/port-*; do (cd $d && node scripts/test.mjs && python3 scripts/va
 ## Status (honest)
 
 Freeze4 v1.2.0 bundle sha256 `904b617f…`; objects.js `f0ba47c5…`,
-checks 32/32, instanced 19 calls vs naive 2405. Review status: Gemini freeze4 v1.1 87/100 HOLD, v1.2 code/package 88/100
-HOLD (visual NOT REVIEWED yet), Dot gate-95 pending. PR #1 fixes the
-v1.1 P2s. Not yet a passed/installable release.
+checks 32/32, instanced 19 calls vs naive 2405. Review status: Gemini v1.1 87/100 HOLD, v1.2 code 88/100 HOLD, PR #1
+82/100 HOLD (visual NOT REVIEWED yet), Dot gate-95 pending. Validator
+check counts are derived live from validator output (not hardcoded).
+Not yet a passed/installable release.
 Hypotheses (quay-west, terminal/CMS gate) are labeled unproven in
 port-domain. Fictional/generic scenes only; no private site data.
 

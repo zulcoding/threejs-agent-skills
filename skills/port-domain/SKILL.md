@@ -3,7 +3,7 @@ name: port-domain
 version: "1.2.0"
 description: Domain data packs: tracks, station maps, journeys, confidence/hypothesis register; consumed by scene. Freeze4 root package.
 depends_on: []
-freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 2 of 4, supersedes freeze5
+freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 2 of 4, supersedes earlier five-package draft
 ---
 
 # Port Domain (data packs)

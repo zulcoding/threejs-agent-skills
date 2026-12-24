@@ -1,18 +1,18 @@
 {
   "name": "port-motion",
   "version": "1.2.0",
-  "order": 3,
+  "order": 2,
   "depends_on": [
     "port-object"
   ],
   "files": {
     "SKILL.md": {
-      "bytes": 1992,
-      "sha256": "261f97ed45e2c7fd222c2a3f5f084a4467f08cb77a310d926c8dcafcabdc87ca"
+      "bytes": 1995,
+      "sha256": "7215d4dfde63f2740697281a9defdc246b2f13a38fa98b1bb3667b7472410334"
     },
     "lib/port-core.mjs": {
-      "bytes": 5678,
-      "sha256": "806fd3f4322c48e8c6bf1005b8908e6e2723bc38f90ed7f939e0877554a5e642"
+      "bytes": 5809,
+      "sha256": "1b8d79f366f85ddcf6747ede05aeba341c8b619675aa10beb1d2fd6660331326"
     },
     "references/animation-state.md": {
       "bytes": 1068,
@@ -27,16 +27,16 @@
       "sha256": "48a83449996fe7dcf91bbc76d654baa2eb4a291e9b06f407970b06e74214c778"
     },
     "registry.json": {
-      "bytes": 765,
-      "sha256": "be679dda9cb8ccc979bd066f04d3ef5434baa1a94be8089ae39495e15ec5ba7b"
+      "bytes": 819,
+      "sha256": "06e33ddbecf66a295ba0ab88f91ac1dc8a30764af7bb7e58ea0267049baa2d39"
     },
     "scripts/test.mjs": {
       "bytes": 635,
       "sha256": "319b2623704aa0eea56d6bca94fbb984b78076a9da2914c9337d0a173b3fc3ef"
     },
     "scripts/validate_package.py": {
-      "bytes": 3417,
-      "sha256": "1cfc186a36cb8464c8f4ee844ce3234eafc597cca8ca478f40b2cfec22372694"
+      "bytes": 3837,
+      "sha256": "fafc6814dfa0f1fc4948500951f27ec12f3b996f27181079f11310f32e3fa68c"
     },
     "templates/spec.json": {
       "bytes": 661,

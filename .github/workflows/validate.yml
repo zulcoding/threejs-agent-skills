@@ -9,7 +9,7 @@ jobs:
         with: { node-version: 22 }
       - name: Skill tests + validators
         run: |
-          for d in skills/port-domain skills/port-object skills/port-motion skills/port-scene; do
+          for d in skills/port-object skills/port-motion skills/port-scene skills/port-qa; do
             echo "== $d"
             (cd $d && node scripts/test.mjs && python3 scripts/validate_package.py .)
           done

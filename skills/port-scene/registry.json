@@ -2,19 +2,15 @@
   "graph_version": "1.2.0",
   "order": [
     "port-object",
-    "port-domain",
     "port-motion",
-    "port-scene"
+    "port-scene",
+    "port-qa"
   ],
   "roots": [
-    "port-object",
-    "port-domain"
+    "port-object"
   ],
   "packages": {
     "port-object": {
-      "version": "1.2.0"
-    },
-    "port-domain": {
       "version": "1.2.0"
     },
     "port-motion": {
@@ -22,19 +18,25 @@
     },
     "port-scene": {
       "version": "1.2.0"
+    },
+    "port-qa": {
+      "version": "1.2.0"
     }
   },
   "edges": {
     "port-object": [],
-    "port-domain": [],
     "port-motion": [
       "port-object"
     ],
     "port-scene": [
       "port-object",
+      "port-motion"
+    ],
+    "port-qa": [
+      "port-object",
       "port-motion",
-      "port-domain"
+      "port-scene"
     ]
   },
-  "notes": "Generic builders: no domain dependency. Motion/effect: object anchors + shared contracts, not scene parent. Scene consumes domain data packs."
+  "notes": "Exactly 4 core (Rizky 2026-12-25): object/motion/scene/thin-QA. Domain facts/provenance are data packs inside port-scene (references/domain-*, templates/domain-*), not a fifth core."
 }

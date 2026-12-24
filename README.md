@@ -7,10 +7,10 @@ compose scenes, animate motion/effects, and prove it with checks.
 
 | Skill | Path | Depends on |
 |---|---|---|
-| port-domain | `skills/port-domain` | — (facts, station maps, hypothesis register) |
 | port-object | `skills/port-object` | — (builders, envelopes, pivots, anchors) |
 | port-motion | `skills/port-motion` | port-object |
-| port-scene | `skills/port-scene` | port-object, port-motion, port-domain (thin QA) |
+| port-scene | `skills/port-scene` | port-object, port-motion (domain facts/provenance = data packs inside scene, not a core) |
+| port-qa | `skills/port-qa` | port-object, port-motion, port-scene (thin QA core) |
 
 `packages/port-objects` is the executable object library the object skill
 wraps: `createPortObjects(THREE)` builders (cab/trailer/truck/container
@@ -27,11 +27,13 @@ for d in skills/port-*; do (cd $d && node scripts/test.mjs && python3 scripts/va
 
 Freeze4 v1.2.0 bundle sha256 `904b617f…`; objects.js `f0ba47c5…`,
 checks 32/32, instanced 19 calls vs naive 2405. Review status: Gemini v1.1 87/100 HOLD, v1.2 code 88/100 HOLD, PR #1
-82/100 HOLD (visual NOT REVIEWED yet), Dot gate-95 pending. Validator
+82/100 HOLD, head 86e85603 Gemini HOLD not-scored (diff resubmitted),
+restructure exactly 4-core object/motion/scene/thin-QA per Rizky 2026-12-25,
+Dot gate-95 pending, visual NOT REVIEWED yet. Validator
 check counts are derived live from validator output (not hardcoded).
 Not yet a passed/installable release.
-Hypotheses (quay-west, terminal/CMS gate) are labeled unproven in
-port-domain. Fictional/generic scenes only; no private site data.
+Quay-west orientation is observed (satellite, metres schematic);
+terminal/CMS gate hypothesis labeled unproven in scene domain data. Fictional/generic scenes only; no private site data.
 
 ## Workflow
 

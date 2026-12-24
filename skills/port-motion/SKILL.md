@@ -10,11 +10,11 @@ freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 3 of 4, supersede
 
 Motion/effect consume object anchors and shared contracts directly — never a scene parent. One pose(t) state machine; runnable harness samples the full timeline.
 
-Dependency graph (versioned, registry.json): port-object and port-domain
-are roots (generic builders have no domain dependency; domain is data
-packs). port-motion depends on port-object anchors + shared contracts,
-not a scene parent. port-scene consumes port-object + port-motion +
-port-domain packs. Position 3; depends on: port-object.
+Dependency graph (versioned, registry.json): exactly 4 core -
+port-object root; port-motion depends on port-object; port-scene
+depends on port-object and port-motion and carries domain data packs
+as data (not a core); port-qa (thin QA) depends on port-object,
+port-motion, port-scene. Position 2; depends on: port-object.
 
 Executable proof: shared library `lib/port-core.mjs` (one versioned
 library, identical hash in every package), runnable harness

@@ -33,6 +33,7 @@ for t in sorted((root/"templates").glob("*.json")):
     try: doc=json.loads(t.read_text())
     except Exception as e: errors.append(f"bad JSON {t.name}: {e}"); continue
     if isinstance(doc.get("invariants"),list):
+        ok(len(doc["invariants"])>=4,f"template {t.name} invariants <4 (pooled minimum not enough)")
         for i in doc["invariants"]: inv.append((t.name,doc,i))
     if "freeze_version" in doc: spec=doc
 ok(spec.get("freeze_version")=="1.2.0","template freeze_version")
@@ -65,6 +66,11 @@ import hashlib
 mf=root/"MANIFEST.sha256"
 ok(mf.exists(),"MANIFEST.sha256 missing")
 if mf.exists():
+    _lines=[l for l in mf.read_text().splitlines() if l.strip()]
+    ok(len(_lines)>=5,"MANIFEST.sha256 empty/small")
+    _listed={l.split(None,1)[1].strip().lstrip("*") for l in _lines if len(l.split(None,1))==2}
+    _actual={str(f.relative_to(root)) for f in root.rglob("*") if f.is_file() and str(f.relative_to(root))!="MANIFEST.sha256"}
+    ok(_listed==_actual,f"MANIFEST.sha256 file-set mismatch extra={sorted(_listed-_actual)} missing={sorted(_actual-_listed)}")
     for line in mf.read_text().splitlines():
         if not line.strip(): continue
         want,rel=line.split(None,1); rel=rel.strip().lstrip("*")
@@ -76,7 +82,7 @@ import hashlib as _h
 man=json.loads((root/"manifest.json").read_text()) if (root/"manifest.json").exists() else {}
 inv_files=man.get("files",{})
 ok(isinstance(inv_files,dict) and len(inv_files)>=5,"manifest inventory missing/small")
-actual={str(f.relative_to(root)) for f in root.rglob("*") if f.is_file() and f.name not in ("MANIFEST.sha256","manifest.json")}
+actual={str(f.relative_to(root)) for f in root.rglob("*") if f.is_file() and str(f.relative_to(root)) not in ("MANIFEST.sha256","manifest.json")}
 ok(set(inv_files)==actual,f"manifest inventory != actual files: extra={sorted(set(inv_files)-actual)} missing={sorted(actual-set(inv_files))}")
 for rel,meta in inv_files.items():
     h=meta.get("sha256","") if isinstance(meta,dict) else ""

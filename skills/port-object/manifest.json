@@ -5,8 +5,8 @@
   "depends_on": [],
   "files": {
     "SKILL.md": {
-      "bytes": 2031,
-      "sha256": "c714491f352780b33f9456456a65d870a628ae263a9e5aa48d3e9f7f73acec78"
+      "bytes": 2084,
+      "sha256": "c53f91504bf2fba2a5140aa34a8ce29e0f821a90ac8d25b5f20330ff3a2d2123"
     },
     "fixture/README.md": {
       "bytes": 5651,
@@ -37,8 +37,8 @@
       "sha256": "d13d8fc61b9f13e3b2cbb28f03910441d8c50dcc292de5e4601c524106b6da59"
     },
     "lib/port-core.mjs": {
-      "bytes": 6107,
-      "sha256": "9c70704dd4d92ad0bbc51895d84ef81df224f8dd2427c2a389cee84ee1016575"
+      "bytes": 6914,
+      "sha256": "45c67a04fbb5840aa473d97e11d301bcc9074f245431c5ac77ed316e79fc31de"
     },
     "references/api-contract.md": {
       "bytes": 1573,
@@ -65,8 +65,8 @@
       "sha256": "49d01a3673ca609b37663459ac3f0a9d672d505621efa55f29c0b003e957510d"
     },
     "scripts/validate_package.py": {
-      "bytes": 5131,
-      "sha256": "a106590e7e564f05608d84768010320afd74c7ae9268da10f94e4142685b27e5"
+      "bytes": 5719,
+      "sha256": "6353abbc62bab61474560cb8add1fe38f0d03583e4fc7fc8931978b84915c266"
     },
     "templates/spec.json": {
       "bytes": 599,

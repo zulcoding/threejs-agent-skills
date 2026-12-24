@@ -56,8 +56,11 @@ export function validateDomainPack(pack) {
   for (const [j,steps] of Object.entries(pack.journeys||{}))
     for (const s of steps) if (!(pack.stations||[]).includes(s)) errs.push(`${j}: unknown station ${s}`);
   if (pack.phase?.current_canopy !== false) errs.push("current_canopy must be false");
-  for (const h of pack.hypotheses||[])
-    if (h.confidence!=="hypothesis-low"||h.labelled!==true) errs.push(`hypothesis unlabelled: ${h.id}`);
+  for (const h of pack.hypotheses||[]) {
+    if (!["hypothesis-low","observed"].includes(h.confidence)||h.labelled!==true)
+      errs.push(`hypothesis unlabelled: ${h.id}`);
+    if (h.id==="quay-west" && h.confidence!=="observed") errs.push("quay-west observed");
+  }
   return errs;
 }
 export function composeScene(domainPack, kinds=["gate","rtg","truck","container40"]) {
@@ -70,22 +73,29 @@ export function thinQA(scene, samples=241) {
   const checks=[]; const ok=(n,c)=>checks.push({name:n,pass:!!c});
   ok("gate 95", scene.gate===95);
   ok("objects typed anchors", scene.objects.every(o=>o.dimensions&&o.pivot&&o.anchors));
-  let land=null, traverseSafe=true, truckHeld=true, deterministic=true;
   ok("scene poseAt present", typeof scene.poseAt==="function");
-  if (typeof scene.poseAt!=="function") return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks,
-    frame_times:{cpu_pose_ms_per_frame:null,gpu_frame_ms:null,gpu_note:"not measured; no GPU claim"}};
+  const ft={cpu_pose_ms_per_frame:null,gpu_frame_ms:null,gpu_note:"not measured; no GPU claim"};
+  if (typeof scene.poseAt!=="function") return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks,frame_times:ft};
+  const PHASES=["lower-to-pick","hoist-clear","traverse-safe-height","lower-creep-land","landed-dwell","release-clear","truck-depart"];
+  let traverseSafe=true,truckHeld=true,deterministic=true,phaseOrder=true,lastPhase=-1,seen=new Set();
+  let spreaderOk=true,lockedOk=true;
   for (let i=0;i<samples;i++){ const t=i*(CYCLE.end/(samples-1)); const p=scene.poseAt(t);
-    if (Math.abs(t-CYCLE.land)<1e-9) land=p.containerBottomY;
+    const pi=PHASES.indexOf(p.phase);
+    if (pi<0||pi<lastPhase) phaseOrder=false; else {lastPhase=pi;seen.add(p.phase);}
     if (p.phase==="traverse-safe-height"&&p.containerBottomY<7.77) traverseSafe=false;
     if (t<CYCLE.depart&&p.truckX!==0) truckHeld=false;
+    if (p.truckX>0&&!p.spreaderClear) spreaderOk=false;
+    if (t>=CYCLE.lock&&t<CYCLE.release&&!p.locked) lockedOk=false;
     if (JSON.stringify(scene.poseAt(t))!==JSON.stringify(p)) deterministic=false; }
-  ok("land bottom==deck 1.54", Math.abs(land-DECK_Y)<1e-9);
+  const landPose=scene.poseAt(CYCLE.land), endPose=scene.poseAt(CYCLE.end), clearPose=scene.poseAt(CYCLE.depart-0.1);
+  ok("land bottom==deck 1.54 (sample-independent)", Math.abs(landPose.containerBottomY-DECK_Y)<1e-9);
+  ok("phase sequence valid+complete", phaseOrder&&seen.size===PHASES.length);
   ok("traverse only safe height", traverseSafe);
-  ok("truck held until spreader clear/depart", truckHeld);
+  ok("truck held until depart, moves by end", truckHeld&&endPose.truckX>0);
+  ok("spreader clear before truck moves", spreaderOk&&clearPose.spreaderClear===true);
+  ok("locked lock..release", lockedOk);
   ok("pose deterministic", deterministic);
-  const t0=performance.now(); for(let i=0;i<1000;i++) pose(i%24);
-  const cpuMs=(performance.now()-t0)/1000;
-  return {checks, passed:checks.filter(c=>c.pass).length, total:checks.length,
-          frame_times:{cpu_pose_ms_per_frame:cpuMs, gpu_frame_ms:null,
-                       gpu_note:"not measured; no GPU claim"}};
+  const t0=performance.now(); for(let i=0;i<1000;i++) scene.poseAt(i%24);
+  ft.cpu_pose_ms_per_frame=(performance.now()-t0)/1000;
+  return {checks, passed:checks.filter(c=>c.pass).length, total:checks.length, frame_times:ft};
 }

@@ -29,7 +29,8 @@ citation URLs allowed only as metadata, runtime fetch/URLs banned).
 - Scores per track, never merged: generic R3.1 Dot 90 provisional +
   authenticity hold; Patimban latest verified redo Dot 76/100 HOLD
   (not 80); Kalibaru Gemini 64 / Dot 74 HOLD.
-- Quay-west + terminal/CMS gate: unverified hypotheses, labelled.
+- Quay-west orientation: observed (satellite, metres schematic).
+  Terminal/CMS gate: unverified hypothesis, labelled.
 - No as-built/GLB/GPU claims; GPU frame time reported null until measured
   on named hardware. Queued != delivered != reviewed != passed.
 

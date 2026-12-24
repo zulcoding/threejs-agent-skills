@@ -8,12 +8,12 @@
   ],
   "files": {
     "SKILL.md": {
-      "bytes": 2340,
-      "sha256": "2511942f1c83ba219d54bdf170d9b18d8445a0eebbc16b87db24c36c335e9cbf"
+      "bytes": 2393,
+      "sha256": "8be4821c4392b3e91c2c4ef8315b831e1c5811dd15072988bbf9338bb6e27ac2"
     },
     "lib/port-core.mjs": {
-      "bytes": 6107,
-      "sha256": "9c70704dd4d92ad0bbc51895d84ef81df224f8dd2427c2a389cee84ee1016575"
+      "bytes": 6914,
+      "sha256": "45c67a04fbb5840aa473d97e11d301bcc9074f245431c5ac77ed316e79fc31de"
     },
     "references/composition-layout.md": {
       "bytes": 970,
@@ -52,12 +52,12 @@
       "sha256": "99ad97500de26c2b4396d40698b70a337055a2ed2c73003e98601684d86ac4d9"
     },
     "scripts/validate_package.py": {
-      "bytes": 5131,
-      "sha256": "a106590e7e564f05608d84768010320afd74c7ae9268da10f94e4142685b27e5"
+      "bytes": 5719,
+      "sha256": "6353abbc62bab61474560cb8add1fe38f0d03583e4fc7fc8931978b84915c266"
     },
     "templates/domain-pack.json": {
-      "bytes": 565,
-      "sha256": "ccd1945a191ced056f930e65cb193f8a090f633b6a5c769e4ced4346cb4b8785"
+      "bytes": 559,
+      "sha256": "4a286a79159eed3f05e7fa10d66eb47195fd4c8b69b2c8b6342ecd45683caf71"
     },
     "templates/domain-spec.json": {
       "bytes": 599,

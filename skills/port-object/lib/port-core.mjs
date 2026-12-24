@@ -71,11 +71,14 @@ export function thinQA(scene, samples=241) {
   ok("gate 95", scene.gate===95);
   ok("objects typed anchors", scene.objects.every(o=>o.dimensions&&o.pivot&&o.anchors));
   let land=null, traverseSafe=true, truckHeld=true, deterministic=true;
-  for (let i=0;i<samples;i++){ const t=i*(CYCLE.end/(samples-1)); const p=pose(t);
+  ok("scene poseAt present", typeof scene.poseAt==="function");
+  if (typeof scene.poseAt!=="function") return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks,
+    frame_times:{cpu_pose_ms_per_frame:null,gpu_frame_ms:null,gpu_note:"not measured; no GPU claim"}};
+  for (let i=0;i<samples;i++){ const t=i*(CYCLE.end/(samples-1)); const p=scene.poseAt(t);
     if (Math.abs(t-CYCLE.land)<1e-9) land=p.containerBottomY;
     if (p.phase==="traverse-safe-height"&&p.containerBottomY<7.77) traverseSafe=false;
     if (t<CYCLE.depart&&p.truckX!==0) truckHeld=false;
-    if (JSON.stringify(pose(t))!==JSON.stringify(p)) deterministic=false; }
+    if (JSON.stringify(scene.poseAt(t))!==JSON.stringify(p)) deterministic=false; }
   ok("land bottom==deck 1.54", Math.abs(land-DECK_Y)<1e-9);
   ok("traverse only safe height", traverseSafe);
   ok("truck held until spreader clear/depart", truckHeld);

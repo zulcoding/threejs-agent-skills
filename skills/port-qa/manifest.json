@@ -13,28 +13,28 @@
       "sha256": "1b37395c87b892581c59a98e05306467c35bb8b9c21d775eae849551d2453d42"
     },
     "lib/port-core.mjs": {
-      "bytes": 5809,
-      "sha256": "1b8d79f366f85ddcf6747ede05aeba341c8b619675aa10beb1d2fd6660331326"
+      "bytes": 6107,
+      "sha256": "9c70704dd4d92ad0bbc51895d84ef81df224f8dd2427c2a389cee84ee1016575"
     },
     "references/camera-evidence-frames.md": {
       "bytes": 841,
       "sha256": "f786dca4639b6beb2050c38d66d9c74bc2a5db2e5177a3fbc641813c362cf67e"
     },
     "references/thin-qa.md": {
-      "bytes": 1292,
-      "sha256": "0d05874e3ca3934866b9b26199d4e51511e5f947cc3d46247fe3f1afe315cc7d"
+      "bytes": 1328,
+      "sha256": "79629476155f37cad55c3a6b0dfc08421e5f52ce87298c6b71bb73cb0af9a5e7"
     },
     "registry.json": {
       "bytes": 819,
       "sha256": "06e33ddbecf66a295ba0ab88f91ac1dc8a30764af7bb7e58ea0267049baa2d39"
     },
     "scripts/test.mjs": {
-      "bytes": 560,
-      "sha256": "e1f8fcc59cf5ffa6f2cd0063b324e063d71acd7005e8cc83fdc3284eb22e697f"
+      "bytes": 885,
+      "sha256": "47c91d16f9342556041e932fdc363ce95c321af256398f478783958eda8078a2"
     },
     "scripts/validate_package.py": {
-      "bytes": 3837,
-      "sha256": "fafc6814dfa0f1fc4948500951f27ec12f3b996f27181079f11310f32e3fa68c"
+      "bytes": 5131,
+      "sha256": "a106590e7e564f05608d84768010320afd74c7ae9268da10f94e4142685b27e5"
     },
     "templates/domain-pack.json": {
       "bytes": 565,

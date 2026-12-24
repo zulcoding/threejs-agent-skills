@@ -8,11 +8,11 @@
   "files": {
     "SKILL.md": {
       "bytes": 1995,
-      "sha256": "7215d4dfde63f2740697281a9defdc246b2f13a38fa98b1bb3667b7472410334"
+      "sha256": "4f878671f7d25433ad7df2646cbb30c32581505bd6c8b7582a19f031daae6b81"
     },
     "lib/port-core.mjs": {
-      "bytes": 5809,
-      "sha256": "1b8d79f366f85ddcf6747ede05aeba341c8b619675aa10beb1d2fd6660331326"
+      "bytes": 6107,
+      "sha256": "9c70704dd4d92ad0bbc51895d84ef81df224f8dd2427c2a389cee84ee1016575"
     },
     "references/animation-state.md": {
       "bytes": 1068,
@@ -35,8 +35,8 @@
       "sha256": "319b2623704aa0eea56d6bca94fbb984b78076a9da2914c9337d0a173b3fc3ef"
     },
     "scripts/validate_package.py": {
-      "bytes": 3837,
-      "sha256": "fafc6814dfa0f1fc4948500951f27ec12f3b996f27181079f11310f32e3fa68c"
+      "bytes": 5131,
+      "sha256": "a106590e7e564f05608d84768010320afd74c7ae9268da10f94e4142685b27e5"
     },
     "templates/spec.json": {
       "bytes": 661,

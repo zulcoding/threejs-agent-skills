@@ -22,9 +22,10 @@ navigation or construction. Confidence limits are part of the facts.
 - Future NPCT2 / NPEA access: label future concept, never current layout.
 - **Hypotheses, not facts** (B-bot review input 2026-12-25; Gemini
   Kalibaru 64, Dot 74 on the Kalibaru track — separate scores, gate 95):
-  quay-west orientation and the small terminal/CMS gate placement are
-  **unproven hypotheses** (confidence low) until primary layout evidence
-  confirms them. Scene copy, labels, and HUD must say "hypothesis /
-  unverified" wherever they appear; never present them as surveyed fact.
+  quay-west orientation is **observed** (satellite existence/orientation;
+  exact metres schematic, not surveyed). Only the small terminal/CMS
+  gate placement is an **unproven hypothesis** (confidence low); scene
+  copy/HUD must label that gate "hypothesis / unverified", never the
+  observed quay orientation.
   Weighbridge roof and the 850 m chainage reading are inference (med-low);
   lane counts and DG placement remain unverified (low).

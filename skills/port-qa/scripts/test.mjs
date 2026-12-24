@@ -5,4 +5,7 @@ const qa=thinQA(composeScene(pack));
 assert.equal(qa.passed,qa.total,JSON.stringify(qa.checks));
 assert.equal(qa.frame_times.gpu_frame_ms,null);
 assert.throws(()=>composeScene({...pack,stations:[]}),/invalid domain pack/);
+const bad=thinQA({...composeScene(pack),poseAt:t=>({t,phase:"x",containerBottomY:99,truckX:0,spreaderClear:true})});
+assert.ok(bad.passed<bad.total,"thinQA must fail on wrong scene poseAt (no false-green local pose)");
+assert.ok(thinQA({gate:95,objects:[]}).passed<thinQA({gate:95,objects:[]}).total,"missing poseAt fails");
 console.log(JSON.stringify({package:"port-qa",result:"PASS",qa:`${qa.passed}/${qa.total}`,frame_times:qa.frame_times}));

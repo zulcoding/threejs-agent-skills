@@ -37,8 +37,8 @@
       "sha256": "d13d8fc61b9f13e3b2cbb28f03910441d8c50dcc292de5e4601c524106b6da59"
     },
     "lib/port-core.mjs": {
-      "bytes": 5809,
-      "sha256": "1b8d79f366f85ddcf6747ede05aeba341c8b619675aa10beb1d2fd6660331326"
+      "bytes": 6107,
+      "sha256": "9c70704dd4d92ad0bbc51895d84ef81df224f8dd2427c2a389cee84ee1016575"
     },
     "references/api-contract.md": {
       "bytes": 1573,
@@ -65,8 +65,8 @@
       "sha256": "49d01a3673ca609b37663459ac3f0a9d672d505621efa55f29c0b003e957510d"
     },
     "scripts/validate_package.py": {
-      "bytes": 3837,
-      "sha256": "fafc6814dfa0f1fc4948500951f27ec12f3b996f27181079f11310f32e3fa68c"
+      "bytes": 5131,
+      "sha256": "a106590e7e564f05608d84768010320afd74c7ae9268da10f94e4142685b27e5"
     },
     "templates/spec.json": {
       "bytes": 599,

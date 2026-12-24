@@ -11,7 +11,8 @@ Must run before evidence:
   bottom==deck (stated tolerance), no traverse below safe height, truck
   stationary until spreader clear, spawn overlap zero, counters exact.
 - Domain diff: station order/journeys vs frozen map; hypothesis labels
-  present (quay-west, terminal/CMS gate = unverified); current canopy
+  present (quay-west = observed orientation, terminal/CMS gate =
+  unverified hypothesis); current canopy
   false; future concept separated and labelled.
 - Pixel/contact: matched pose-table frames, non-blank stats, landing
   contact darkening, screen/barrier states visible.

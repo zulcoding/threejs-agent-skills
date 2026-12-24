@@ -3,7 +3,7 @@ name: port-scene
 version: "1.2.0"
 description: Scene layout/environment/UI consuming domain data packs (data, not a core) + object + motion; QA lives in port-qa core.
 depends_on: [port-object, port-motion]
-freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 4 of 4, supersedes earlier five-package draft
+freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 3 of 4, supersedes earlier five-package draft
 ---
 
 # Port Scene

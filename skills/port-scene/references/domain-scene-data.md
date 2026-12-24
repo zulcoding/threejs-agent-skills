@@ -9,7 +9,8 @@ Domain owns scene *data*, scene skill owns scene *composition*:
   from domain beats (OCR capture, weigh, lock, land, release, barrier),
   consumed by motion (state) and scene thin-QA (matched frames).
 - Label/HUD data: station names, counter definitions, hypothesis labels
-  ("unverified hypothesis" for quay-west / terminal-CMS gate) — copy is
+  ("observed" quay-west orientation; "unverified hypothesis" only for
+  terminal/CMS gate) — copy is
   domain data, not decoration added at render time.
 - Phase data: current vs future-concept structures with separation rule;
   current Patimban gate no canopy, future canopy labelled concept only.

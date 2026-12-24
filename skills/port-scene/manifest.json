@@ -9,11 +9,11 @@
   "files": {
     "SKILL.md": {
       "bytes": 2340,
-      "sha256": "6a1b497279f8c4e005ed2917b251efef3b9035149d1af55d0eb1923e0d9eb101"
+      "sha256": "2511942f1c83ba219d54bdf170d9b18d8445a0eebbc16b87db24c36c335e9cbf"
     },
     "lib/port-core.mjs": {
-      "bytes": 5809,
-      "sha256": "1b8d79f366f85ddcf6747ede05aeba341c8b619675aa10beb1d2fd6660331326"
+      "bytes": 6107,
+      "sha256": "9c70704dd4d92ad0bbc51895d84ef81df224f8dd2427c2a389cee84ee1016575"
     },
     "references/composition-layout.md": {
       "bytes": 970,
@@ -24,16 +24,16 @@
       "sha256": "11cc7ef67d97a6556a83b4af1fa917445dc1339d3a94e2290e285d9ed088426c"
     },
     "references/domain-kalibaru-npct-domain.md": {
-      "bytes": 1900,
-      "sha256": "697f35dc2d155c8af8678a8be917785bebe2da8f289e79988c39f4f5a3de92fd"
+      "bytes": 1928,
+      "sha256": "fe49891e87a2e4201127836158a893ad6daf2b9db5bddfd0dffa7dc22a63e752"
     },
     "references/domain-patimban-domain.md": {
       "bytes": 1139,
       "sha256": "93dcf9de3112ae2bcff5398022a2a4a75cb8525b683c8feb31bcbf29d731bbe4"
     },
     "references/domain-scene-data.md": {
-      "bytes": 1039,
-      "sha256": "e4ea803261aa2a2a2e8e5fa41f7b39bbc42456b1c2c41a9856a6663abf484594"
+      "bytes": 1068,
+      "sha256": "96362ca970f2458e6b65c47696539c7d558f73a5575e0ea0c8e7d0f7b8b8adda"
     },
     "references/domain-tracks-and-scores.md": {
       "bytes": 1089,
@@ -52,8 +52,8 @@
       "sha256": "99ad97500de26c2b4396d40698b70a337055a2ed2c73003e98601684d86ac4d9"
     },
     "scripts/validate_package.py": {
-      "bytes": 3837,
-      "sha256": "fafc6814dfa0f1fc4948500951f27ec12f3b996f27181079f11310f32e3fa68c"
+      "bytes": 5131,
+      "sha256": "a106590e7e564f05608d84768010320afd74c7ae9268da10f94e4142685b27e5"
     },
     "templates/domain-pack.json": {
       "bytes": 565,

@@ -13,8 +13,9 @@ Every site claim carries one label:
   ~342x800 m, ~5,400 slots, ~990 reefer plugs, 9 QC / 29 e-RTG).
 - **inference**: derived from layout logic (weighbridge roof position,
   850 m chainage reading, compass orientation of yard blocks).
-- **hypothesis-low**: plausible but unproven — quay-west orientation,
-  small terminal/CMS gate placement, current lane counts, DG exact
+- **observed**: quay-west orientation (satellite-proven existence/orientation;
+  exact metre dimensions remain schematic, not surveyed).
+- **hypothesis-low**: plausible but unproven — small terminal/CMS gate placement, current lane counts, DG exact
   position, gate canopy presence. Labelled "unverified hypothesis" in
   scene, HUD, evidence, and review asks. A hypothesis may be modelled to
   test it; it may never be cited as the reason another claim is true.

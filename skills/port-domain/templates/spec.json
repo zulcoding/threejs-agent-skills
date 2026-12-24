@@ -4,7 +4,7 @@
   "patimban_latest": 76,
   "kalibaru_dot": 74,
   "kalibaru_gemini": 64,
-  "quay_west": "hypothesis-low",
+  "quay_west": "observed",
   "invariants": [
     {
       "name": "gate",
@@ -25,10 +25,10 @@
       "value": 95
     },
     {
-      "name": "quay hypothesis",
+      "name": "quay observed",
       "field": "quay_west",
       "op": "eq",
-      "value": "hypothesis-low"
+      "value": "observed"
     }
   ]
 }

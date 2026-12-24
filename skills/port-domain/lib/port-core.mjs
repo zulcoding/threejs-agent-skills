@@ -18,18 +18,18 @@ export const BUILDERS = Object.freeze({
                         {deck:18.0,ocrPortalZ:13.5,barrierZ:-7.8},{canopy:false,lanes}),
   spreader: (len=12.2) => B("spreader",len+0.74,3.02,1.43,"centre",
                              {twistlockPlaneY:-0.57,contactPlaneY:-0.35,hangOffsetY:-2.92}),
-  rtg: (span=30) => B("rtg",span+2.6,9.9,24.38,"ground-centre-legs",{trolleyCentreY:20.6,span}),
+  rtg: (span=30,carrying=false) => B("rtg",span+2.6,carrying?12.94:9.9,24.38,"ground-centre-legs",{trolleyCentreY:20.6,span,carrying}),
 });
 export function build(kind, opts={}) {
   const f = BUILDERS[kind];
   if (!f) throw new TypeError(`unknown builder: ${kind}`);
-  return kind==="gate" ? f(opts.lanes ?? 2) : kind==="rtg" ? f(opts.span ?? 30)
+  return kind==="gate" ? f(opts.lanes ?? 2) : kind==="rtg" ? f(opts.span ?? 30, opts.carrying ?? false)
        : kind==="spreader" ? f(opts.length ?? 12.2) : f();
 }
 export function containerInstances(count, cols=4) {
   if (!Number.isInteger(count) || count < 0) throw new TypeError("count must be non-negative integer");
   const parts = 7; // part templates; draw calls stay ~parts regardless of count
-  return {count, drawCalls: count===0?0:parts, naiveMeshes: count*35,
+  return {count, drawCalls: count===0?0:parts, naiveMeshes: count*30, // 30/container naive (checks 1440@48); render calls 2405 separate
           matrix: i => { if(i<0||i>=count) throw new RangeError("instance index");
             return {position:[(i%cols)*13, Math.floor(i/(cols*3))*TIER_H, Math.floor(i/cols)%3*3], rotationY:0}; }};
 }

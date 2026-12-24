@@ -4,6 +4,7 @@ import { composeScene } from "../skills/port-scene/lib/port-core.mjs";
 import { thinQA } from "../skills/port-qa/lib/port-core.mjs";
 const pack = JSON.parse(readFileSync(new URL("../skills/port-scene/templates/domain-pack.json", import.meta.url)));
 const scene = composeScene(pack);
+assert.deepEqual(scene.objects.map(o=>o.kind), ["gate","rtg","truck","container40"], "default object kinds");
 const qa = thinQA(scene);
 assert.equal(qa.passed, qa.total, "shipped scene must pass shipped thinQA: " + JSON.stringify(qa.checks));
 // shared port-core copies must stay byte-identical across the 4 skills

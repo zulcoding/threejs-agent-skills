@@ -24,4 +24,14 @@ const locked0=thinQA({...real,poseAt:t=>({...real.poseAt(t),locked:t<3?true:real
 assert.ok(locked0.passed<locked0.total,"locked from frame zero must fail");
 const nanTruck=thinQA({...real,poseAt:t=>({...real.poseAt(t),truckX:t>21&&t<22?NaN:real.poseAt(t).truckX})});
 assert.ok(nanTruck.passed<nanTruck.total,"NaN truckX must fail");
+assert.throws(()=>composeScene({...pack,hypotheses:[...pack.hypotheses,{id:"quay-west",confidence:"observed",labelled:true}]}),/duplicate/);
+assert.throws(()=>composeScene({...pack,journeys:{export:[...pack.journeys.export].reverse()}}),/export journey/);
+assert.throws(()=>composeScene({...pack,journeys:{}}),/export journey/);
+const lockedClear=thinQA({...real,poseAt:t=>({...real.poseAt(t),spreaderClear:t>=3&&t<18?true:real.poseAt(t).spreaderClear})});
+assert.ok(lockedClear.passed<lockedClear.total,"locked+clear isolated must fail");
+const emptyScene=thinQA({...real,objects:[]});
+assert.ok(emptyScene.passed<emptyScene.total,"empty objects must fail");
+const stringClear=thinQA({...real,poseAt:t=>({...real.poseAt(t),spreaderClear:real.poseAt(t).truckX>0?"false":real.poseAt(t).spreaderClear})});
+assert.ok(stringClear.passed<stringClear.total,"non-boolean spreaderClear must fail");
+assert.equal(thinQA(real,188).passed,thinQA(real,188).total,"samples=188 endpoint pinned");
 console.log(JSON.stringify({package:"port-qa",result:"PASS",qa:`${qa.passed}/${qa.total}`,frame_times:qa.frame_times}));

@@ -32,6 +32,8 @@ spec={}; inv=[]
 for t in sorted((root/"templates").glob("*.json")):
     try: doc=json.loads(t.read_text())
     except Exception as e: errors.append(f"bad JSON {t.name}: {e}"); continue
+    if "freeze_version" in doc or t.name.endswith("spec.json"):
+        ok(isinstance(doc.get("invariants"),list),f"template {t.name} invariants key missing/not list")
     if isinstance(doc.get("invariants"),list):
         ok(len(doc["invariants"])>=4,f"template {t.name} invariants <4 (pooled minimum not enough)")
         for i in doc["invariants"]: inv.append((t.name,doc,i))

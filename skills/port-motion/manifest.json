@@ -11,8 +11,8 @@
       "sha256": "5e24e0cd57021647d876e8f17f214ddbb3ae8e8592a1a3282f4b489434a96bbe"
     },
     "lib/port-core.mjs": {
-      "bytes": 6914,
-      "sha256": "45c67a04fbb5840aa473d97e11d301bcc9074f245431c5ac77ed316e79fc31de"
+      "bytes": 7354,
+      "sha256": "1bbd42269a4604f3d13901f6c683016e528562ed326399fc8465db818d33823a"
     },
     "references/animation-state.md": {
       "bytes": 1068,
@@ -35,8 +35,8 @@
       "sha256": "319b2623704aa0eea56d6bca94fbb984b78076a9da2914c9337d0a173b3fc3ef"
     },
     "scripts/validate_package.py": {
-      "bytes": 5719,
-      "sha256": "6353abbc62bab61474560cb8add1fe38f0d03583e4fc7fc8931978b84915c266"
+      "bytes": 5887,
+      "sha256": "3bee04e35614b8d63b901ebb1affcc643e2b49676de8523305f9404ccdb79841"
     },
     "templates/spec.json": {
       "bytes": 661,

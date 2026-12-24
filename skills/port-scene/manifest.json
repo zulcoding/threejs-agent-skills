@@ -12,8 +12,8 @@
       "sha256": "8be4821c4392b3e91c2c4ef8315b831e1c5811dd15072988bbf9338bb6e27ac2"
     },
     "lib/port-core.mjs": {
-      "bytes": 6914,
-      "sha256": "45c67a04fbb5840aa473d97e11d301bcc9074f245431c5ac77ed316e79fc31de"
+      "bytes": 7354,
+      "sha256": "1bbd42269a4604f3d13901f6c683016e528562ed326399fc8465db818d33823a"
     },
     "references/composition-layout.md": {
       "bytes": 970,
@@ -52,8 +52,8 @@
       "sha256": "99ad97500de26c2b4396d40698b70a337055a2ed2c73003e98601684d86ac4d9"
     },
     "scripts/validate_package.py": {
-      "bytes": 5719,
-      "sha256": "6353abbc62bab61474560cb8add1fe38f0d03583e4fc7fc8931978b84915c266"
+      "bytes": 5887,
+      "sha256": "3bee04e35614b8d63b901ebb1affcc643e2b49676de8523305f9404ccdb79841"
     },
     "templates/domain-pack.json": {
       "bytes": 559,

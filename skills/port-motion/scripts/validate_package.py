@@ -56,6 +56,16 @@ for f in root.rglob("*"):
     if f.suffix in (".mjs",".js",".html"):
         ok("fetch(" not in txt and "http://" not in txt and "https://" not in txt,
            f"runtime URL/fetch in {f.relative_to(root)}")
+# verify MANIFEST.sha256 entries (Gemini P2 v1.1)
+import hashlib
+mf=root/"MANIFEST.sha256"
+ok(mf.exists(),"MANIFEST.sha256 missing")
+if mf.exists():
+    for line in mf.read_text().splitlines():
+        if not line.strip(): continue
+        want,rel=line.split(None,1); rel=rel.strip().lstrip("*")
+        f=root/rel
+        ok(f.exists() and hashlib.sha256(f.read_bytes()).hexdigest()==want, f"manifest mismatch {rel}")
 print(json.dumps({"package":root.name,"checks":checks,"errors":errors,
                   "result":"PASS" if not errors else "FAIL"},indent=2))
 sys.exit(1 if errors else 0)

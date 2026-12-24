@@ -3,7 +3,7 @@
 Review input (B-bot, 2026-12-25): Gemini scored Kalibaru 64; Dot 74 on
 the Kalibaru track; skill draft 88 with QC thin, domain data and effect
 motion to strengthen. Scores stay per track: Kalibaru Gemini 64 / Dot 74,
-generic R3.1 Dot 90 provisional, Patimban CA Dot beauty 80 HOLD — gate 95
+generic R3.1 Dot 90 provisional, Patimban latest verified redo Dot 76 HOLD — gate 95
 for all, none merged, none a pass.
 
 Every site claim carries one label:

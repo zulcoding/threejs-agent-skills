@@ -11,5 +11,5 @@
   correctly against gate/RTG at the chosen focal length; no wide-angle
   heroics that shrink equipment.
 - Record renderer string, resolution, t, triangles, draw calls, elapsed —
-  with software-renderer honesty (see port-qc). SwiftShader elapsed is
+  with software-renderer honesty (see port-scene thin QA). SwiftShader elapsed is
   never GPU performance.

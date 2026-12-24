@@ -1,0 +1,40 @@
+{
+  "freeze_version": "1.2.0",
+  "gate": 95,
+  "land_t": 17.5,
+  "deck_y": 1.54,
+  "wall_clock": false,
+  "spawn_overlap": 0,
+  "invariants": [
+    {
+      "name": "gate",
+      "field": "gate",
+      "op": "eq",
+      "value": 95
+    },
+    {
+      "name": "land",
+      "field": "land_t",
+      "op": "eq",
+      "value": 17.5
+    },
+    {
+      "name": "deck",
+      "field": "deck_y",
+      "op": "eq",
+      "value": 1.54
+    },
+    {
+      "name": "no wall clock",
+      "field": "wall_clock",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "name": "zero overlap",
+      "field": "spawn_overlap",
+      "op": "eq",
+      "value": 0
+    }
+  ]
+}

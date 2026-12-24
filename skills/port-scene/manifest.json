@@ -1,0 +1,56 @@
+{
+  "name": "port-scene",
+  "version": "1.2.0",
+  "order": 4,
+  "depends_on": [
+    "port-object",
+    "port-motion",
+    "port-domain"
+  ],
+  "files": {
+    "SKILL.md": {
+      "bytes": 2124,
+      "sha256": "8c344e9153b256fa98232f4142f4214fc87c9a7708cbbd321a1e588f99fbf370"
+    },
+    "lib/port-core.mjs": {
+      "bytes": 5678,
+      "sha256": "806fd3f4322c48e8c6bf1005b8908e6e2723bc38f90ed7f939e0877554a5e642"
+    },
+    "references/camera-evidence-frames.md": {
+      "bytes": 830,
+      "sha256": "7edd51d5f1cd15e9018516fe9f1c59130734413b489f1a149f847ea4a17f8fa6"
+    },
+    "references/composition-layout.md": {
+      "bytes": 970,
+      "sha256": "ff85d0ded4803eb408cccd8822b3f2414b0c047c4aacdee67388b6c04a8d6f0c"
+    },
+    "references/scene-look.md": {
+      "bytes": 763,
+      "sha256": "32493ca590198605f72a019cf2e7773a550216cb0f43eb943c68932911b911bc"
+    },
+    "references/thin-qa.md": {
+      "bytes": 1317,
+      "sha256": "7724852046b60cfa3409c403c50ea156a9121da773174e2dd5870e7eb4faf9a5"
+    },
+    "registry.json": {
+      "bytes": 765,
+      "sha256": "be679dda9cb8ccc979bd066f04d3ef5434baa1a94be8089ae39495e15ec5ba7b"
+    },
+    "scripts/test.mjs": {
+      "bytes": 640,
+      "sha256": "efb974e83a0e262296d3560c0fb383ed7aef6cd80a93a89811abe6df9af3ed67"
+    },
+    "scripts/validate_package.py": {
+      "bytes": 3417,
+      "sha256": "1cfc186a36cb8464c8f4ee844ce3234eafc597cca8ca478f40b2cfec22372694"
+    },
+    "templates/domain-pack.json": {
+      "bytes": 565,
+      "sha256": "ccd1945a191ced056f930e65cb193f8a090f633b6a5c769e4ced4346cb4b8785"
+    },
+    "templates/spec.json": {
+      "bytes": 600,
+      "sha256": "9928efa8a68983b8688f553eb0852366266356df5dee238f0b12b2d6e446d541"
+    }
+  }
+}

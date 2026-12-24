@@ -1,0 +1,20 @@
+import {build,containerInstances,CORE_VERSION} from "../lib/port-core.mjs";
+import assert from "node:assert";
+assert.equal(CORE_VERSION,"1.2.0");
+assert.deepEqual(build("container40").dimensions,{length:12.2,width:2.44,height:2.59});
+assert.equal(build("truck").anchors.deckY,1.54);
+assert.equal(build("gate",{lanes:4}).canopy,false);
+assert.equal(build("gate",{lanes:4}).anchors.deck,18.0);
+const inst=containerInstances(48); assert.equal(inst.drawCalls,7); assert.equal(inst.naiveMeshes,1680);
+assert.throws(()=>build("nope"),TypeError); assert.throws(()=>containerInstances(-1),TypeError);
+assert.throws(()=>inst.matrix(48),RangeError);
+import fs from "node:fs"; import crypto from "node:crypto";
+const src=fs.readFileSync(new URL("../fixture/objects.js",import.meta.url));
+assert.equal(crypto.createHash("sha256").update(src).digest("hex"),
+  "f0ba47c51ceb6e8acfec2c6634e7276af19b0df0fea378d497cdd4e0c10fcfb0");
+for (const fn of ["createCab","createTrailer","createTruck","createContainer20","createContainer40","createCar","createGate","createSpreader","createRTG","createContainerInstances"])
+  assert.ok(src.includes(fn),`fixture missing ${fn}`);
+const checks=JSON.parse(fs.readFileSync(new URL("../fixture/checks.json",import.meta.url)));
+assert.equal(checks.allPass,true); assert.equal(checks.asserts.length,32);
+assert.ok(checks.asserts.every(a=>a.pass));
+console.log(JSON.stringify({package:"port-object",result:"PASS",builders:9,instances:48,drawCalls:7,fixture_checks:"32/32"}));

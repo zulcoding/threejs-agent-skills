@@ -1,0 +1,40 @@
+{
+  "graph_version": "1.2.0",
+  "order": [
+    "port-object",
+    "port-domain",
+    "port-motion",
+    "port-scene"
+  ],
+  "roots": [
+    "port-object",
+    "port-domain"
+  ],
+  "packages": {
+    "port-object": {
+      "version": "1.2.0"
+    },
+    "port-domain": {
+      "version": "1.2.0"
+    },
+    "port-motion": {
+      "version": "1.2.0"
+    },
+    "port-scene": {
+      "version": "1.2.0"
+    }
+  },
+  "edges": {
+    "port-object": [],
+    "port-domain": [],
+    "port-motion": [
+      "port-object"
+    ],
+    "port-scene": [
+      "port-object",
+      "port-motion",
+      "port-domain"
+    ]
+  },
+  "notes": "Generic builders: no domain dependency. Motion/effect: object anchors + shared contracts, not scene parent. Scene consumes domain data packs."
+}

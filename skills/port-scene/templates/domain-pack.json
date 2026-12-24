@@ -1,0 +1,36 @@
+{
+  "track": "kalibaru-npct",
+  "stations": [
+    "buffer",
+    "common-gate",
+    "sar",
+    "terminal-gate",
+    "yard-rtg",
+    "quay"
+  ],
+  "journeys": {
+    "export": [
+      "buffer",
+      "common-gate",
+      "sar",
+      "terminal-gate",
+      "yard-rtg",
+      "quay"
+    ]
+  },
+  "phase": {
+    "current_canopy": false
+  },
+  "hypotheses": [
+    {
+      "id": "quay-west",
+      "confidence": "hypothesis-low",
+      "labelled": true
+    },
+    {
+      "id": "terminal-cms-gate",
+      "confidence": "hypothesis-low",
+      "labelled": true
+    }
+  ]
+}

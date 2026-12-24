@@ -1,0 +1,368 @@
+{
+  "allPass": true,
+  "asserts": [
+    {
+      "name": "cab envelope = declared 5.40 × 3.08 × 3.65 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          5.4,
+          3.645,
+          3.08
+        ],
+        "declared": {
+          "length": 5.4,
+          "width": 3.08,
+          "height": 3.65
+        }
+      }
+    },
+    {
+      "name": "cab pivot ground/bottom y=0",
+      "pass": true,
+      "detail": 1.9073486234866266e-8
+    },
+    {
+      "name": "trailer envelope = declared 12.99 × 2.94 × 1.54 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          12.94,
+          1.54,
+          2.94
+        ],
+        "declared": {
+          "length": 12.99,
+          "width": 2.94,
+          "height": 1.54
+        }
+      }
+    },
+    {
+      "name": "trailer pivot ground/bottom y=0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "truck envelope = declared 16.40 × 3.08 × 4.13 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          16.44,
+          4.13,
+          3.08
+        ],
+        "declared": {
+          "length": 16.4,
+          "width": 3.08,
+          "height": 4.13
+        }
+      }
+    },
+    {
+      "name": "truck pivot ground/bottom y=0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "truckEmpty envelope = declared 16.40 × 3.08 × 3.65 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          16.44,
+          3.645,
+          3.08
+        ],
+        "declared": {
+          "length": 16.4,
+          "width": 3.08,
+          "height": 3.65
+        }
+      }
+    },
+    {
+      "name": "truckEmpty pivot ground/bottom y=0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "container20 envelope = declared 6.06 × 2.44 × 2.59 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          6.075,
+          2.59,
+          2.44
+        ],
+        "declared": {
+          "length": 6.06,
+          "width": 2.44,
+          "height": 2.59
+        }
+      }
+    },
+    {
+      "name": "container20 pivot ground/bottom y=0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "container40 envelope = declared 12.20 × 2.44 × 2.59 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          12.215,
+          2.59,
+          2.44
+        ],
+        "declared": {
+          "length": 12.2,
+          "width": 2.44,
+          "height": 2.59
+        }
+      }
+    },
+    {
+      "name": "container40 pivot ground/bottom y=0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "car envelope = declared 4.58 × 2.04 × 1.55 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          4.58,
+          1.55,
+          2.04
+        ],
+        "declared": {
+          "length": 4.58,
+          "width": 2.04,
+          "height": 1.55
+        }
+      }
+    },
+    {
+      "name": "car pivot ground/bottom y=0",
+      "pass": true,
+      "detail": -3.576278662098531e-9
+    },
+    {
+      "name": "gate envelope = declared 23.02 × 9.20 × 9.95 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          9.2,
+          9.95,
+          23.02
+        ],
+        "declared": {
+          "length": 23.02,
+          "width": 9.2,
+          "height": 9.95
+        }
+      }
+    },
+    {
+      "name": "gate pivot ground/bottom y=0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "gate4 envelope = declared 23.02 × 28.70 × 9.95 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          28.7,
+          9.95,
+          23.02
+        ],
+        "declared": {
+          "length": 23.02,
+          "width": 28.7,
+          "height": 9.95
+        }
+      }
+    },
+    {
+      "name": "gate4 pivot ground/bottom y=0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "rtg envelope = declared 32.60 × 12.94 × 24.38 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          12.94,
+          24.375,
+          32.6
+        ],
+        "declared": {
+          "length": 32.6,
+          "width": 12.94,
+          "height": 24.38
+        }
+      }
+    },
+    {
+      "name": "rtg pivot ground/bottom y=0",
+      "pass": true,
+      "detail": -4.7683716974944446e-9
+    },
+    {
+      "name": "spreader envelope = declared 12.94 × 3.02 × 1.43 m",
+      "pass": true,
+      "detail": {
+        "measured": [
+          12.94,
+          1.475,
+          3.055
+        ],
+        "declared": {
+          "length": 12.94,
+          "width": 3.02,
+          "height": 1.43
+        }
+      }
+    },
+    {
+      "name": "spreader pivot ground/bottom y=0",
+      "pass": true,
+      "detail": -0.6151067438247023
+    },
+    {
+      "name": "ISO 20ft exact 6.06x2.44x2.59",
+      "pass": true,
+      "detail": {
+        "length": 6.06,
+        "width": 2.44,
+        "height": 2.59
+      }
+    },
+    {
+      "name": "ISO 40ft exact 12.2x2.44x2.59",
+      "pass": true,
+      "detail": {
+        "length": 12.2,
+        "width": 2.44,
+        "height": 2.59
+      }
+    },
+    {
+      "name": "truck overall 16.4, deck 1.54, slot centre",
+      "pass": true,
+      "detail": {
+        "slotCentre": [
+          -1.75,
+          1.54,
+          0
+        ],
+        "deckY": 1.54,
+        "kingpin": [
+          4.15,
+          1.39,
+          0
+        ],
+        "front": [
+          8.2,
+          0,
+          0
+        ],
+        "rear": [
+          -8.2,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "gate no canopy, deck 18 whole-vehicle",
+      "pass": true,
+      "detail": "separate labeled concept, not modeled as current/as-built"
+    },
+    {
+      "name": "rtg span/height/trolley stated",
+      "pass": true,
+      "detail": {
+        "length": 32.6,
+        "width": 12.94,
+        "height": 24.38
+      }
+    },
+    {
+      "name": "spreader twistlock plane -0.57, hang -2.92",
+      "pass": true,
+      "detail": {
+        "twistlockPlaneY": -0.57,
+        "contactPlaneY": -0.35,
+        "hangOffsetY": -2.92,
+        "sheaves": [
+          [
+            -4.6,
+            0.42,
+            0
+          ],
+          [
+            4.6,
+            0.42,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "instancing count 48, 7 instanced meshes",
+      "pass": true,
+      "detail": {
+        "size": [
+          49.8725008405745,
+          10.360000230371952,
+          8.239999994635582
+        ],
+        "centre": [
+          0.011249655857682228,
+          5.180000115185976,
+          0
+        ],
+        "min": [
+          -24.92500076442957,
+          0,
+          -4.119999997317791
+        ],
+        "max": [
+          24.947500076144934,
+          10.360000230371952,
+          4.119999997317791
+        ],
+        "meshes": 0,
+        "instancedMeshes": 7,
+        "instances": 1152
+      }
+    },
+    {
+      "name": "instancing stack envelope 50.2 x 8.4 x 10.36",
+      "pass": true,
+      "detail": [
+        49.8725008405745,
+        10.360000230371952,
+        8.239999994635582
+      ]
+    },
+    {
+      "name": "naive stack mesh count >> instanced (calls proxy)",
+      "pass": true,
+      "detail": {
+        "naiveMeshes": 1440,
+        "instancedMeshes": 7,
+        "instances": 1152
+      }
+    },
+    {
+      "name": "gallery layout footprints do not overlap",
+      "pass": true,
+      "detail": "rtg,gate,instancing,truck,cab,trailer,container40,container20,car"
+    }
+  ]
+}

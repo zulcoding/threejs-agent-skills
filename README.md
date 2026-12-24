@@ -1,0 +1,38 @@
+# threejs-agent-skills
+
+Procedural Three.js skills for AI agents: build port/terminal 3D objects,
+compose scenes, animate motion/effects, and prove it with checks.
+
+## Layout (one repo, four core skills)
+
+| Skill | Path | Depends on |
+|---|---|---|
+| port-domain | `skills/port-domain` | — (facts, station maps, hypothesis register) |
+| port-object | `skills/port-object` | — (builders, envelopes, pivots, anchors) |
+| port-motion | `skills/port-motion` | port-object |
+| port-scene | `skills/port-scene` | port-object, port-motion, port-domain (thin QA) |
+
+`packages/port-objects` is the executable object library the object skill
+wraps: `createPortObjects(THREE)` builders (cab/trailer/truck/container
+20/40/car/gate/spreader/RTG), instancing, `measure()` Box3 checks,
+userData dimensions/pivot/anchors. Gallery: `packages/port-objects/gallery.html`.
+
+## Verify
+
+```bash
+for d in skills/port-*; do (cd $d && node scripts/test.mjs && python3 scripts/validate_package.py .); done
+```
+
+## Status (honest)
+
+Freeze4 v1.2.0 bundle sha256 `904b617f…`; objects.js `f0ba47c5…`,
+checks 32/32, instanced 19 calls vs naive 2405. Independent Dot + Gemini
+gate-95 review pending — not yet a passed/installable release.
+Hypotheses (quay-west, terminal/CMS gate) are labeled unproven in
+port-domain. Fictional/generic scenes only; no private site data.
+
+## Workflow
+
+Branch → PR → full-context review (Dot + Sol, final Gemini) gate 95 →
+auto-merge on pass with green exact-head CI. Visual changes need
+contact-sheet evidence + metrics in the PR.

@@ -1,0 +1,15 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Skill tests + validators
+        run: |
+          for d in skills/port-domain skills/port-object skills/port-motion skills/port-scene; do
+            echo "== $d"
+            (cd $d && node scripts/test.mjs && python3 scripts/validate_package.py .)
+          done

@@ -1,0 +1,38 @@
+{
+  "freeze_version": "1.2.0",
+  "deck_y": 1.54,
+  "tier_h": 2.59,
+  "gate": 95,
+  "canopy_current": false,
+  "container40": [
+    12.2,
+    2.44,
+    2.59
+  ],
+  "invariants": [
+    {
+      "name": "deck",
+      "field": "deck_y",
+      "op": "eq",
+      "value": 1.54
+    },
+    {
+      "name": "gate",
+      "field": "gate",
+      "op": "eq",
+      "value": 95
+    },
+    {
+      "name": "no canopy",
+      "field": "canopy_current",
+      "op": "eq",
+      "value": false
+    },
+    {
+      "name": "loaded height",
+      "field": "tier_h",
+      "op": "approx",
+      "value": 2.59
+    }
+  ]
+}

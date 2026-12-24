@@ -1,0 +1,37 @@
+{
+  "freeze_version": "1.2.0",
+  "gate": 95,
+  "patimban_latest": 76,
+  "scenes": [
+    "aerial",
+    "gate",
+    "rtg-yard",
+    "sts-berth"
+  ],
+  "invariants": [
+    {
+      "name": "gate",
+      "field": "gate",
+      "op": "eq",
+      "value": 95
+    },
+    {
+      "name": "patimban 76",
+      "field": "patimban_latest",
+      "op": "lt",
+      "value": 95
+    },
+    {
+      "name": "scenes",
+      "field": "scenes",
+      "op": "contains",
+      "value": "rtg-yard"
+    },
+    {
+      "name": "version",
+      "field": "freeze_version",
+      "op": "eq",
+      "value": "1.2.0"
+    }
+  ]
+}

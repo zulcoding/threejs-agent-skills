@@ -1,0 +1,76 @@
+{
+  "name": "port-object",
+  "version": "1.2.0",
+  "order": 1,
+  "depends_on": [],
+  "files": {
+    "SKILL.md": {
+      "bytes": 2028,
+      "sha256": "1a961d88f7542e37a68326869588d334113039724c632dc5d1ed7d230f7ae06f"
+    },
+    "fixture/README.md": {
+      "bytes": 5651,
+      "sha256": "1516c5fb6a4fa7fc89796e12de398c66b3e76bb89cd9430a352a4b17a638bde1"
+    },
+    "fixture/THREE-LICENSE.txt": {
+      "bytes": 1081,
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    "fixture/checks.json": {
+      "bytes": 7440,
+      "sha256": "db702d6090ce2a3aa542ec9cbbe9ec9c3d8094d0398022773866fa94134f36f9"
+    },
+    "fixture/gallery.js": {
+      "bytes": 16749,
+      "sha256": "337531895c8945e3185c552fec74ad0e18d4d6ee1c8d118a241599e481c1f3ac"
+    },
+    "fixture/objects.js": {
+      "bytes": 41938,
+      "sha256": "f0ba47c51ceb6e8acfec2c6634e7276af19b0df0fea378d497cdd4e0c10fcfb0"
+    },
+    "fixture/render-details.json": {
+      "bytes": 4425,
+      "sha256": "120b20f90e1ee4ecd3fb43cb7cfa469469bc996280d9aea8968ef5373f47b535"
+    },
+    "gallery.html": {
+      "bytes": 733,
+      "sha256": "d13d8fc61b9f13e3b2cbb28f03910441d8c50dcc292de5e4601c524106b6da59"
+    },
+    "lib/port-core.mjs": {
+      "bytes": 5678,
+      "sha256": "806fd3f4322c48e8c6bf1005b8908e6e2723bc38f90ed7f939e0877554a5e642"
+    },
+    "references/api-contract.md": {
+      "bytes": 1619,
+      "sha256": "f5b55bf2cfff78058eb9bd23b9fb0792fa635dfb9d1b94413aca0e8465b2f317"
+    },
+    "references/dimensions-pivots.md": {
+      "bytes": 1363,
+      "sha256": "4e2f1bd3fc9b9973edc47ce5ce206568682150cc95599a7e2578de3367eee297"
+    },
+    "references/executable-fixture.md": {
+      "bytes": 876,
+      "sha256": "18bfa29ed09374e91f6ba571704f06977dcfb4a19b415ad469f84c57e9a8b818"
+    },
+    "references/instancing.md": {
+      "bytes": 959,
+      "sha256": "d0d35b023cf99faca70ea8c337717a086be1051f44684c47079d96a3c696a6a8"
+    },
+    "registry.json": {
+      "bytes": 765,
+      "sha256": "be679dda9cb8ccc979bd066f04d3ef5434baa1a94be8089ae39495e15ec5ba7b"
+    },
+    "scripts/test.mjs": {
+      "bytes": 1493,
+      "sha256": "1aec908cd06e3e06768d50c28c029c18a12f779ae8e25f0c2539fdc2cabc7655"
+    },
+    "scripts/validate_package.py": {
+      "bytes": 3417,
+      "sha256": "1cfc186a36cb8464c8f4ee844ce3234eafc597cca8ca478f40b2cfec22372694"
+    },
+    "templates/spec.json": {
+      "bytes": 599,
+      "sha256": "b8f394a70d5580f12e09bb47f7b6292504df667bd8753b9795b7ebacb3b62be9"
+    }
+  }
+}

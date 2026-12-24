@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>Port object gallery (freeze4)</title>
+<canvas id=c width=960 height=540></canvas><script type=module>
+import {build} from "./lib/port-core.mjs";
+const x=document.getElementById("c").getContext("2d");
+x.fillStyle="#dfe8ea";x.fillRect(0,0,960,540);x.fillStyle="#223";x.font="16px sans-serif";
+["container20","container40","cab","trailer","truck","car","gate","spreader","rtg"].forEach((k,i)=>{
+ const o=build(k),s=14,px=30+(i%3)*310,py=60+Math.floor(i/3)*160;
+ x.strokeStyle="#145";x.strokeRect(px,py,o.dimensions.length*s,o.dimensions.height*s);
+ x.fillStyle="#223";x.fillText(`${k} ${o.dimensions.length}x${o.dimensions.width}x${o.dimensions.height} pivot=${o.pivot}`,px,py-8);});
+</script>

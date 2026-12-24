@@ -1,0 +1,34 @@
+{
+  "freeze_version": "1.2.0",
+  "gate": 95,
+  "patimban_latest": 76,
+  "kalibaru_dot": 74,
+  "kalibaru_gemini": 64,
+  "quay_west": "hypothesis-low",
+  "invariants": [
+    {
+      "name": "gate",
+      "field": "gate",
+      "op": "eq",
+      "value": 95
+    },
+    {
+      "name": "patimban 76",
+      "field": "patimban_latest",
+      "op": "eq",
+      "value": 76
+    },
+    {
+      "name": "kalibaru dot",
+      "field": "kalibaru_dot",
+      "op": "lt",
+      "value": 95
+    },
+    {
+      "name": "quay hypothesis",
+      "field": "quay_west",
+      "op": "eq",
+      "value": "hypothesis-low"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Scene look (folded from freeze5 effect)
+# Scene look (effect look)
 
 - Desaturated weathered procedural materials before detail geometry;
   fictional markings only, canvas textures, seeded variants.

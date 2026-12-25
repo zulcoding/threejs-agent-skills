@@ -1,8 +1,8 @@
-# Thin QA (folded from freeze5 QC)
+# Thin QA (thin QA)
 
 Scene carries thin QA only — enough to prove the scene, not a separate
-QC bureaucracy. Full freeze5 QC rubric/sampling remains reference
-material in the superseded freeze5 bundle.
+QC bureaucracy. Full QC rubric/sampling remains reference
+material in the superseded draft bundle.
 
 Must run before evidence:
 - Package validation from clean ZIP extraction; manifest hashes on final
@@ -11,7 +11,8 @@ Must run before evidence:
   bottom==deck (stated tolerance), no traverse below safe height, truck
   stationary until spreader clear, spawn overlap zero, counters exact.
 - Domain diff: station order/journeys vs frozen map; hypothesis labels
-  present (quay-west, terminal/CMS gate = unverified); current canopy
+  present (quay-west = observed orientation, terminal/CMS gate =
+  unverified hypothesis); current canopy
   false; future concept separated and labelled.
 - Pixel/contact: matched pose-table frames, non-blank stats, landing
   contact darkening, screen/barrier states visible.

@@ -3,18 +3,18 @@ name: port-motion
 version: "1.2.0"
 description: Deterministic motion/effect on object anchors + shared contracts (not scene parent): pose(t), cycles, counting, animated look.
 depends_on: [port-object]
-freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 3 of 4, supersedes freeze5
+freeze: port-skills-freeze4 core v1.2.0 (2026-12-25), position 2 of 4, supersedes earlier five-package draft
 ---
 
 # Port Motion / Effect
 
 Motion/effect consume object anchors and shared contracts directly — never a scene parent. One pose(t) state machine; runnable harness samples the full timeline.
 
-Dependency graph (versioned, registry.json): port-object and port-domain
-are roots (generic builders have no domain dependency; domain is data
-packs). port-motion depends on port-object anchors + shared contracts,
-not a scene parent. port-scene consumes port-object + port-motion +
-port-domain packs. Position 3; depends on: port-object.
+Dependency graph (versioned, registry.json): exactly 4 core -
+port-object root; port-motion depends on port-object; port-scene
+depends on port-object and port-motion and carries domain data packs
+as data (not a core); port-qa (thin QA) depends on port-object,
+port-motion, port-scene. Position 2; depends on: port-object.
 
 Executable proof: shared library `lib/port-core.mjs` (one versioned
 library, identical hash in every package), runnable harness
@@ -29,7 +29,8 @@ citation URLs allowed only as metadata, runtime fetch/URLs banned).
 - Scores per track, never merged: generic R3.1 Dot 90 provisional +
   authenticity hold; Patimban latest verified redo Dot 76/100 HOLD
   (not 80); Kalibaru Gemini 64 / Dot 74 HOLD.
-- Quay-west + terminal/CMS gate: unverified hypotheses, labelled.
+- Quay-west orientation: observed (satellite, metres schematic).
+  Terminal/CMS gate: unverified hypothesis, labelled.
 - No as-built/GLB/GPU claims; GPU frame time reported null until measured
   on named hardware. Queued != delivered != reviewed != passed.
 

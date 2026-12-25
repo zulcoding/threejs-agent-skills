@@ -11,25 +11,25 @@ export const BUILDERS = Object.freeze({
   container20: () => B("container20",6.06,2.44,2.59,"bottom-centre",{doorCentre:[3.03,1.295,0]}),
   container40: () => B("container40",12.2,2.44,2.59,"bottom-centre",{doorCentre:[6.1,1.295,0]}),
   cab: () => B("cab",5.40,3.08,3.65,"ground-centre",{fifthWheel:[-1.35,1.39,0]}),
-  trailer: () => B("trailer",12.99,2.76,1.54,"ground-centre",{kingpin:[5.9,1.39,0],slotCentre:[0,DECK_Y,0]}),
+  trailer: () => B("trailer",12.99,2.94,1.54,"ground-centre",{kingpin:[5.9,1.39,0],slotCentre:[0,DECK_Y,0]}),
   truck: () => B("truck",16.40,3.08,4.13,"ground-centre",{slotCentre:[-1.75,DECK_Y,0],deckY:DECK_Y}),
-  car: () => B("car",4.58,1.94,1.55,"ground-centre",{}),
-  gate: (lanes=2) => B("gate",23.2,lanes*6.5+2.7,9.95,"lane-centre-weighbridge",
+  car: () => B("car",4.58,2.04,1.55,"ground-centre",{}),
+  gate: (lanes=1) => B("gate",23.02,lanes*6.5+2.7,9.95,"lane-centre-weighbridge",
                         {deck:18.0,ocrPortalZ:13.5,barrierZ:-7.8},{canopy:false,lanes}),
   spreader: (len=12.2) => B("spreader",len+0.74,3.02,1.43,"centre",
                              {twistlockPlaneY:-0.57,contactPlaneY:-0.35,hangOffsetY:-2.92}),
-  rtg: (span=30) => B("rtg",span+2.6,9.9,24.38,"ground-centre-legs",{trolleyCentreY:20.6,span}),
+  rtg: (span=30,carrying=false) => B("rtg",span+2.6,carrying?12.94:9.9,24.38,"ground-centre-legs",{trolleyCentreY:20.6,span,carrying}),
 });
 export function build(kind, opts={}) {
   const f = BUILDERS[kind];
   if (!f) throw new TypeError(`unknown builder: ${kind}`);
-  return kind==="gate" ? f(opts.lanes ?? 2) : kind==="rtg" ? f(opts.span ?? 30)
+  return kind==="gate" ? f(opts.lanes ?? 1) : kind==="rtg" ? f(opts.span ?? 30, opts.carrying ?? false)
        : kind==="spreader" ? f(opts.length ?? 12.2) : f();
 }
 export function containerInstances(count, cols=4) {
   if (!Number.isInteger(count) || count < 0) throw new TypeError("count must be non-negative integer");
   const parts = 7; // part templates; draw calls stay ~parts regardless of count
-  return {count, drawCalls: count===0?0:parts, naiveMeshes: count*35,
+  return {count, drawCalls: count===0?0:parts, naiveMeshes: count*30, // 30/container naive (checks 1440@48); render calls 2405 separate
           matrix: i => { if(i<0||i>=count) throw new RangeError("instance index");
             return {position:[(i%cols)*13, Math.floor(i/(cols*3))*TIER_H, Math.floor(i/cols)%3*3], rotationY:0}; }};
 }
@@ -55,9 +55,22 @@ export function validateDomainPack(pack) {
   if (!Array.isArray(pack.stations)||!pack.stations.length) errs.push("stations empty");
   for (const [j,steps] of Object.entries(pack.journeys||{}))
     for (const s of steps) if (!(pack.stations||[]).includes(s)) errs.push(`${j}: unknown station ${s}`);
+  const FROZEN_EXPORT=["buffer","common-gate","sar","terminal-gate","yard-rtg","quay"];
+  if (JSON.stringify(pack.journeys?.export)!==JSON.stringify(FROZEN_EXPORT))
+    errs.push("export journey must equal frozen order buffer>common-gate>sar>terminal-gate>yard-rtg>quay");
   if (pack.phase?.current_canopy !== false) errs.push("current_canopy must be false");
-  for (const h of pack.hypotheses||[])
-    if (h.confidence!=="hypothesis-low"||h.labelled!==true) errs.push(`hypothesis unlabelled: ${h.id}`);
+  const hyps=pack.hypotheses||[];
+  for (const h of hyps)
+    if (!["hypothesis-low","observed"].includes(h.confidence)||h.labelled!==true)
+      errs.push(`hypothesis unlabelled: ${h.id}`);
+  const ids=hyps.map(h=>h.id);
+  if (new Set(ids).size!==ids.length) errs.push("duplicate hypothesis id");
+  for (const h of hyps) {
+    if (h.id==="quay-west"&&h.confidence!=="observed") errs.push("quay-west must be observed (every row)");
+    if (h.id==="terminal-cms-gate"&&h.confidence!=="hypothesis-low") errs.push("terminal-cms-gate must be hypothesis-low (every row)");
+  }
+  if (!ids.includes("quay-west")) errs.push("quay-west must be present+observed");
+  if (!ids.includes("terminal-cms-gate")) errs.push("terminal-cms-gate must be present+hypothesis-low");
   return errs;
 }
 export function composeScene(domainPack, kinds=["gate","rtg","truck","container40"]) {
@@ -69,20 +82,52 @@ export function composeScene(domainPack, kinds=["gate","rtg","truck","container4
 export function thinQA(scene, samples=241) {
   const checks=[]; const ok=(n,c)=>checks.push({name:n,pass:!!c});
   ok("gate 95", scene.gate===95);
-  ok("objects typed anchors", scene.objects.every(o=>o.dimensions&&o.pivot&&o.anchors));
-  let land=null, traverseSafe=true, truckHeld=true, deterministic=true;
-  for (let i=0;i<samples;i++){ const t=i*(CYCLE.end/(samples-1)); const p=pose(t);
-    if (Math.abs(t-CYCLE.land)<1e-9) land=p.containerBottomY;
+  const fin=v=>typeof v==="number"&&Number.isFinite(v);
+  const vec3=v=>Array.isArray(v)&&v.length===3&&v.every(fin);
+  const NAMED={gate:o=>fin(o.anchors.deck)&&fin(o.anchors.ocrPortalZ)&&fin(o.anchors.barrierZ),
+    rtg:o=>fin(o.anchors.trolleyCentreY)&&fin(o.anchors.span),
+    truck:o=>vec3(o.anchors.slotCentre)&&fin(o.anchors.deckY),
+    container40:o=>vec3(o.anchors.doorCentre)};
+  ok("objects typed anchors", Array.isArray(scene.objects)&&scene.objects.length>=4&&
+     ["gate","rtg","truck","container40"].every(k=>scene.objects.some(o=>o.kind===k))&&
+     scene.objects.every(o=>o&&o.dimensions&&
+       ["length","width","height"].every(d=>fin(o.dimensions[d])&&o.dimensions[d]>0)&&
+       typeof o.pivot==="string"&&o.pivot.length>0&&
+       o.anchors&&typeof o.anchors==="object"&&(!NAMED[o.kind]||NAMED[o.kind](o))));
+  ok("scene poseAt present", typeof scene.poseAt==="function");
+  const ft={cpu_pose_ms_per_frame:null,gpu_frame_ms:null,gpu_note:"not measured; no GPU claim"};
+  if (typeof scene.poseAt!=="function") return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks,frame_times:ft};
+  const PHASES=["lower-to-pick","hoist-clear","traverse-safe-height","lower-creep-land","landed-dwell","release-clear","truck-depart"];
+  let traverseSafe=true,truckHeld=true,deterministic=true,phaseOrder=true,lastPhase=-1,seen=new Set();
+  let spreaderOk=true,lockedOk=true,lastTruckX=0,landedOk=true;
+  for (let i=0;i<samples;i++){ const t=Math.min(CYCLE.end,i*(CYCLE.end/(samples-1))); const p=scene.poseAt(t);
+    const pi=PHASES.indexOf(p.phase);
+    if (pi<0||pi<lastPhase) phaseOrder=false; else {lastPhase=pi;seen.add(p.phase);}
     if (p.phase==="traverse-safe-height"&&p.containerBottomY<7.77) traverseSafe=false;
+    if (t>=CYCLE.land&&Math.abs(p.containerBottomY-DECK_Y)>=1e-9) landedOk=false;
     if (t<CYCLE.depart&&p.truckX!==0) truckHeld=false;
-    if (JSON.stringify(pose(t))!==JSON.stringify(p)) deterministic=false; }
-  ok("land bottom==deck 1.54", Math.abs(land-DECK_Y)<1e-9);
+    if (p.truckX>0&&!p.spreaderClear) spreaderOk=false;
+    if (t>=CYCLE.lock&&t<CYCLE.release&&!p.locked) lockedOk=false;
+    if (t>=CYCLE.release&&p.locked) lockedOk=false;
+    if (t<CYCLE.lock&&p.locked) lockedOk=false;
+    if (p.locked&&p.spreaderClear) spreaderOk=false;
+    if (!Number.isFinite(p.containerBottomY)||!Number.isFinite(p.truckX)) { truckHeld=false; traverseSafe=false; }
+    if (typeof p.locked!=="boolean"||typeof p.spreaderClear!=="boolean") { lockedOk=false; spreaderOk=false; }
+    if (p.truckX<0||p.truckX<lastTruckX-1e-9) truckHeld=false;
+    lastTruckX=Math.max(lastTruckX,p.truckX);
+    if (JSON.stringify(scene.poseAt(t))!==JSON.stringify(p)) deterministic=false; }
+  const landPose=scene.poseAt(CYCLE.land), endPose=scene.poseAt(CYCLE.end), clearPose=scene.poseAt(CYCLE.depart-0.1);
+  if (scene.poseAt(CYCLE.lock).locked!==true||scene.poseAt(CYCLE.release).locked!==false) lockedOk=false;
+  const boundaryDeck=[CYCLE.land,CYCLE.release,CYCLE.depart-0.1,CYCLE.depart,CYCLE.end]
+    .every(t=>Math.abs(scene.poseAt(t).containerBottomY-DECK_Y)<1e-9);
+  ok("landed bottom==deck 1.54 land..end (sample-independent)", landedOk&&boundaryDeck);
+  ok("phase sequence valid+complete", phaseOrder&&seen.size===PHASES.length);
   ok("traverse only safe height", traverseSafe);
-  ok("truck held until spreader clear/depart", truckHeld);
+  ok("truck held until depart, moves by end", truckHeld&&endPose.truckX>0);
+  ok("spreader clear before truck moves", spreaderOk&&clearPose.spreaderClear===true&&landPose.spreaderClear===false);
+  ok("locked lock..release, released after", lockedOk);
   ok("pose deterministic", deterministic);
-  const t0=performance.now(); for(let i=0;i<1000;i++) pose(i%24);
-  const cpuMs=(performance.now()-t0)/1000;
-  return {checks, passed:checks.filter(c=>c.pass).length, total:checks.length,
-          frame_times:{cpu_pose_ms_per_frame:cpuMs, gpu_frame_ms:null,
-                       gpu_note:"not measured; no GPU claim"}};
+  const t0=performance.now(); for(let i=0;i<1000;i++) scene.poseAt(i%24);
+  ft.cpu_pose_ms_per_frame=(performance.now()-t0)/1000;
+  return {checks, passed:checks.filter(c=>c.pass).length, total:checks.length, frame_times:ft};
 }

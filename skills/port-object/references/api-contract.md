@@ -1,13 +1,13 @@
 # Frozen API contract (object library)
 
-Reference implementation being built in parallel as the port-objects JS
-gallery/API (cab/trailer/truck/20ft/40ft/car/gate/spreader/RTG). At freeze
-start its source and README were on disk and gallery stills were still
-rendering (all/cab/trailer/truck present; no checks file yet) — so this
-skill freezes the **contract from what exists** and records the library as
-a dependency to re-verify, not as finished evidence. Source hash at
-freeze: objects.js `61824dff…`, README `524d0653…` (full hashes in the
-freeze manifest). Do not duplicate the library build inside this skill.
+Reference implementation: `packages/port-objects` in this repo
+(objects.js sha256 `f0ba47c5…`, checks 32/32, gallery contact evidence).
+Layer boundary (Gemini P2 v1.1): `lib/port-core.mjs` is pure-data
+envelopes/pivots/anchors for Node-side contracts and tests — it builds no
+Three.js meshes. The Three.js builders below live in the port-objects
+library (`fixture/objects.js` in this skill package, same hash). Motion
+consumes anchors/contracts; scene composes library objects. Do not
+duplicate the library build inside this skill.
 
 Contract:
 

@@ -24,7 +24,7 @@
   "hypotheses": [
     {
       "id": "quay-west",
-      "confidence": "hypothesis-low",
+      "confidence": "observed",
       "labelled": true
     },
     {

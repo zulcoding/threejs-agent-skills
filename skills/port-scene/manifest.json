@@ -12,8 +12,8 @@
       "sha256": "8be4821c4392b3e91c2c4ef8315b831e1c5811dd15072988bbf9338bb6e27ac2"
     },
     "lib/port-core.mjs": {
-      "bytes": 8503,
-      "sha256": "5514e12b764075d8e20acad9757edf47941f4e6f8bf787f350e5c507ab7e9028"
+      "bytes": 9340,
+      "sha256": "ad8112e5227306e7eaa64ea8dd4bae4ddc2311583bbcb7ec441598c7f181f301"
     },
     "references/composition-layout.md": {
       "bytes": 970,

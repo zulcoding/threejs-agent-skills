@@ -11,8 +11,8 @@
       "sha256": "5e24e0cd57021647d876e8f17f214ddbb3ae8e8592a1a3282f4b489434a96bbe"
     },
     "lib/port-core.mjs": {
-      "bytes": 8503,
-      "sha256": "5514e12b764075d8e20acad9757edf47941f4e6f8bf787f350e5c507ab7e9028"
+      "bytes": 9340,
+      "sha256": "ad8112e5227306e7eaa64ea8dd4bae4ddc2311583bbcb7ec441598c7f181f301"
     },
     "references/animation-state.md": {
       "bytes": 1068,

@@ -82,19 +82,29 @@ export function composeScene(domainPack, kinds=["gate","rtg","truck","container4
 export function thinQA(scene, samples=241) {
   const checks=[]; const ok=(n,c)=>checks.push({name:n,pass:!!c});
   ok("gate 95", scene.gate===95);
+  const fin=v=>typeof v==="number"&&Number.isFinite(v);
+  const vec3=v=>Array.isArray(v)&&v.length===3&&v.every(fin);
+  const NAMED={gate:o=>fin(o.anchors.deck)&&fin(o.anchors.ocrPortalZ)&&fin(o.anchors.barrierZ),
+    rtg:o=>fin(o.anchors.trolleyCentreY)&&fin(o.anchors.span),
+    truck:o=>vec3(o.anchors.slotCentre)&&fin(o.anchors.deckY),
+    container40:o=>vec3(o.anchors.doorCentre)};
   ok("objects typed anchors", Array.isArray(scene.objects)&&scene.objects.length>=4&&
      ["gate","rtg","truck","container40"].every(k=>scene.objects.some(o=>o.kind===k))&&
-     scene.objects.every(o=>o.dimensions&&o.pivot&&o.anchors));
+     scene.objects.every(o=>o&&o.dimensions&&
+       ["length","width","height"].every(d=>fin(o.dimensions[d])&&o.dimensions[d]>0)&&
+       typeof o.pivot==="string"&&o.pivot.length>0&&
+       o.anchors&&typeof o.anchors==="object"&&(!NAMED[o.kind]||NAMED[o.kind](o))));
   ok("scene poseAt present", typeof scene.poseAt==="function");
   const ft={cpu_pose_ms_per_frame:null,gpu_frame_ms:null,gpu_note:"not measured; no GPU claim"};
   if (typeof scene.poseAt!=="function") return {passed:checks.filter(c=>c.pass).length,total:checks.length,checks,frame_times:ft};
   const PHASES=["lower-to-pick","hoist-clear","traverse-safe-height","lower-creep-land","landed-dwell","release-clear","truck-depart"];
   let traverseSafe=true,truckHeld=true,deterministic=true,phaseOrder=true,lastPhase=-1,seen=new Set();
-  let spreaderOk=true,lockedOk=true,lastTruckX=0;
+  let spreaderOk=true,lockedOk=true,lastTruckX=0,landedOk=true;
   for (let i=0;i<samples;i++){ const t=Math.min(CYCLE.end,i*(CYCLE.end/(samples-1))); const p=scene.poseAt(t);
     const pi=PHASES.indexOf(p.phase);
     if (pi<0||pi<lastPhase) phaseOrder=false; else {lastPhase=pi;seen.add(p.phase);}
     if (p.phase==="traverse-safe-height"&&p.containerBottomY<7.77) traverseSafe=false;
+    if (t>=CYCLE.land&&Math.abs(p.containerBottomY-DECK_Y)>=1e-9) landedOk=false;
     if (t<CYCLE.depart&&p.truckX!==0) truckHeld=false;
     if (p.truckX>0&&!p.spreaderClear) spreaderOk=false;
     if (t>=CYCLE.lock&&t<CYCLE.release&&!p.locked) lockedOk=false;
@@ -108,7 +118,9 @@ export function thinQA(scene, samples=241) {
     if (JSON.stringify(scene.poseAt(t))!==JSON.stringify(p)) deterministic=false; }
   const landPose=scene.poseAt(CYCLE.land), endPose=scene.poseAt(CYCLE.end), clearPose=scene.poseAt(CYCLE.depart-0.1);
   if (scene.poseAt(CYCLE.lock).locked!==true||scene.poseAt(CYCLE.release).locked!==false) lockedOk=false;
-  ok("land bottom==deck 1.54 (sample-independent)", Math.abs(landPose.containerBottomY-DECK_Y)<1e-9);
+  const boundaryDeck=[CYCLE.land,CYCLE.release,CYCLE.depart-0.1,CYCLE.depart,CYCLE.end]
+    .every(t=>Math.abs(scene.poseAt(t).containerBottomY-DECK_Y)<1e-9);
+  ok("landed bottom==deck 1.54 land..end (sample-independent)", landedOk&&boundaryDeck);
   ok("phase sequence valid+complete", phaseOrder&&seen.size===PHASES.length);
   ok("traverse only safe height", traverseSafe);
   ok("truck held until depart, moves by end", truckHeld&&endPose.truckX>0);
